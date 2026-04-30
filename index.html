@@ -560,7 +560,6 @@ async function checkDuplicates(cards, deckName) {
     if (card.parse_error) { card.is_duplicate = false; continue; }
 
     const escapedFront = card.front.replace(/"/g, '\\"');
-    // 根据字段名 "正面" 进行查重
     const query = `deck:"${deckName}" 正面:"${escapedFront}"`; 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 3000);
@@ -617,10 +616,9 @@ async function writeCards(cards, deckName, modelName) {
             note: {
               deckName,
               modelName,
-              // 修改为指定的字段名：正面、反面
               fields: { 
                 "正面": card.front, 
-                "反面": backField 
+                "背面": backField 
               },
               options: { allowDuplicate: false }
             }
